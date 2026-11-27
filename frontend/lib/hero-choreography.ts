@@ -1,5 +1,6 @@
 export const climbEnd = 1020;
 export const walkEnd = 2660;
+export const dotStep = climbEnd + (walkEnd - climbEnd) * 0.75;
 export const duckEnd = 3130;
 export const peekEnd = 3520;
 
@@ -60,7 +61,6 @@ export function measureChoreography(artwork: HTMLElement, title: HTMLElement) {
 
   // Put a weight transfer between footfalls, then step over the i dot to the e.
   const steps = 3;
-  const dotStep = climbEnd + (walkEnd - climbEnd) * 0.75;
   for (let step = 0; step < steps; step++) {
     const midpoint = (step + 0.5) / steps;
     const endpoint = (step + 1) / steps;

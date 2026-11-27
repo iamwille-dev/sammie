@@ -1,0 +1,74 @@
+{
+  "framesPerSecond": 24,
+  "clips": {
+    "idle": {
+      "duration": 40,
+      "keys": [{ "at": 0 }]
+    },
+    "climb": {
+      "duration": 1020,
+      "keys": [
+        { "at": 0, "label": "Reach", "shoulder": -26, "elbow": -18, "wrist": -16, "lowArm": 17, "tilt": -6 },
+        { "at": 0.14, "label": "Grip", "shoulder": -32, "elbow": -25, "wrist": 11, "lowArm": 33, "rightHip": 12, "tilt": -8 },
+        { "at": 0.29, "label": "Brace", "shoulder": -20, "elbow": -18, "wrist": 17, "lowArm": 42, "leftHip": -14, "leftLift": -7, "leftBoot": -8, "tilt": -5 },
+        { "at": 0.43, "label": "Pull", "shoulder": -6, "elbow": 7, "wrist": 13, "lowArm": 48, "leftHip": -21, "leftLift": -19, "leftBoot": -14, "rightHip": 13, "rise": -6 },
+        { "at": 0.59, "label": "Knee up", "shoulder": 19, "elbow": 22, "wrist": -8, "lowArm": 30, "leftHip": -28, "leftLift": -20, "rightHip": -12, "rightLift": -7, "rightBoot": 7, "rise": -8, "tilt": 5 },
+        { "at": 0.75, "label": "Plant", "shoulder": 23, "elbow": -5, "wrist": -13, "lowArm": 14, "leftHip": 6, "rightHip": -17, "rightLift": -12, "rightBoot": -7, "rise": -7, "tilt": 4, "aerial": 9 },
+        { "at": 0.9, "label": "Stand", "shoulder": 7, "elbow": -2, "lowArm": -7, "leftHip": 8, "rightHip": -7, "rise": 2, "aerial": -5 },
+        { "at": 1, "label": "Ready" }
+      ]
+    },
+    "walk": {
+      "duration": 820,
+      "keys": [
+        { "at": 0, "label": "Contact", "leftHip": -10, "leftBoot": -5, "rightHip": 11, "rightBoot": 7, "lowArm": 10, "shoulder": 10, "elbow": -11, "tilt": -1 },
+        { "at": 0.125, "label": "Weight", "leftHip": -12, "leftBoot": 4, "rightHip": 7, "rightBoot": 11, "lowArm": 6, "shoulder": 8, "rise": 3 },
+        { "at": 0.25, "label": "Pass", "leftHip": -4, "rightHip": -3, "rightLift": -17, "rightBoot": -9, "shoulder": 3, "elbow": -5, "aerial": 5, "rise": -2 },
+        { "at": 0.375, "label": "Reach", "leftHip": 5, "leftBoot": 5, "rightHip": -11, "rightLift": -8, "rightBoot": -6, "lowArm": -7, "shoulder": -5, "elbow": 7, "rise": -5, "tilt": 2 },
+        { "at": 0.5, "label": "Contact", "leftHip": 11, "leftBoot": 7, "rightHip": -10, "rightBoot": -5, "lowArm": -10, "shoulder": -9, "elbow": 11, "tilt": 1 },
+        { "at": 0.625, "label": "Weight", "leftHip": 7, "leftBoot": 11, "rightHip": -12, "rightBoot": 4, "lowArm": -6, "shoulder": -7, "rise": 3, "aerial": -4 },
+        { "at": 0.75, "label": "Pass", "leftHip": -3, "leftLift": -17, "leftBoot": -9, "rightHip": -4, "shoulder": -2, "elbow": 4, "rise": -2 },
+        { "at": 0.875, "label": "Reach", "leftHip": -11, "leftLift": -8, "leftBoot": -6, "rightHip": 5, "rightBoot": 5, "lowArm": 7, "shoulder": 5, "elbow": -7, "rise": -5, "tilt": -2 },
+        { "at": 1, "leftHip": -10, "leftBoot": -5, "rightHip": 11, "rightBoot": 7, "lowArm": 10, "shoulder": 10, "elbow": -11, "tilt": -1 }
+      ]
+    },
+    "hop": {
+      "duration": 410,
+      "keys": [
+        { "at": 0, "leftHip": 5, "rightHip": -10, "rise": 4, "tilt": 5, "lowArm": 17, "shoulder": 16 },
+        { "at": 0.37, "leftHip": -18, "rightHip": 17, "leftLift": -16, "rightLift": -10, "leftBoot": -11, "rightBoot": 12, "shoulder": -15, "elbow": -16, "lowArm": 26, "tilt": -6, "aerial": 11 },
+        { "at": 0.67, "leftHip": 12, "rightHip": -16, "leftLift": -8, "rightLift": -10, "leftBoot": 5, "rightBoot": -7, "shoulder": -7, "elbow": 6, "lowArm": 12, "aerial": -5 },
+        { "at": 1 }
+      ]
+    },
+    "duck": {
+      "duration": 470,
+      "keys": [
+        { "at": 0 },
+        { "at": 0.55, "rise": 11, "tilt": 8, "shoulder": 29, "elbow": 31, "wrist": -22, "lowArm": 14, "leftHip": -9, "rightHip": 8, "aerial": 13 },
+        { "at": 1, "rise": 13, "tilt": 5, "shoulder": 30, "elbow": 25, "lowArm": 19, "aerial": -7 }
+      ]
+    },
+    "peek": {
+      "duration": 390,
+      "keys": [
+        { "at": 0, "rise": 13, "tilt": 5, "shoulder": 30, "elbow": 25, "lowArm": 19, "aerial": -7 },
+        { "at": 0.65, "rise": -6, "tilt": -3, "shoulder": 12, "elbow": 14, "wrist": -11, "aerial": 10 },
+        { "at": 1 }
+      ]
+    },
+    "wave": {
+      "duration": 1400,
+      "keys": [
+        { "at": 0, "label": "Notice" },
+        { "at": 0.13, "label": "Lift", "shoulder": -18, "elbow": 7, "wrist": -18, "tilt": -3, "lowArm": -4, "aerial": 5 },
+        { "at": 0.25, "label": "In", "shoulder": -19, "elbow": -15, "wrist": -21, "tilt": -2, "rise": -3, "aerial": 9 },
+        { "at": 0.38, "label": "Out", "shoulder": 2, "elbow": 16, "wrist": 19, "tilt": 2, "aerial": -4 },
+        { "at": 0.51, "label": "In", "shoulder": -16, "elbow": -14, "wrist": -17, "tilt": -2, "rise": -2, "lowArm": -4 },
+        { "at": 0.65, "label": "Out", "shoulder": 3, "elbow": 14, "wrist": 17, "tilt": 1, "aerial": -3 },
+        { "at": 0.81, "label": "Settle", "shoulder": -8, "elbow": 2, "wrist": -10, "lowArm": 3, "aerial": 3 },
+        { "at": 1, "label": "Rest" }
+      ]
+    }
+  }
+}

@@ -156,92 +156,12 @@ img { display: block; max-width: 100%; }
   transition: transform 225ms var(--ease-out);
 }
 
-.sammie-shoulder, .sammie-elbow, .sammie-wrist, .sammie-antenna, .sammie-eye, .sammie-low-arm {
+.sammie-eye {
   transform-origin: 0 0;
   transform-box: view-box;
 }
 
-.sammie-step-left { transform-origin: 237px 379px; }
-.sammie-step-right { transform-origin: 378px 379px; }
-
-[data-phase="climb"] .sammie-shoulder { animation: climb-reach 1020ms ease-in-out both; }
-[data-phase="climb"] .sammie-elbow { animation: climb-elbow 1020ms ease-in-out both; }
-[data-phase="climb"] .sammie-low-arm { animation: climb-support 1020ms ease-in-out both; }
-[data-phase="climb"] .sammie-step-left { animation: climb-knee 1020ms ease-in-out both; }
-[data-phase="climb"] .sammie-step-right { animation: climb-knee 920ms ease-in-out 90ms both; }
-[data-phase="walk"] .sammie-step-left { animation: sammie-step 410ms ease-in-out 4 both; }
-[data-phase="walk"] .sammie-step-right { animation: sammie-step 410ms ease-in-out 4 reverse both; }
-[data-phase="walk"] .sammie-low-arm { animation: counterbalance 410ms ease-in-out 4 both; }
-[data-phase="duck"] .sammie-antenna { animation: antenna-recoil 470ms var(--ease-out) both; }
-
-@keyframes climb-reach {
-  0%, 100% { transform: rotate(0deg); }
-  26% { transform: rotate(-24deg); }
-  64% { transform: rotate(24deg); }
-}
-
-@keyframes climb-elbow {
-  0%, 100% { transform: rotate(0deg); }
-  28%, 52% { transform: rotate(-21deg); }
-  75% { transform: rotate(15deg); }
-}
-
-@keyframes climb-support {
-  0%, 100% { transform: rotate(0deg); }
-  31%, 58% { transform: rotate(38deg); }
-  76% { transform: rotate(16deg); }
-}
-
-@keyframes climb-knee {
-  0%, 100% { transform: rotate(0deg); }
-  56% { transform: rotate(-23deg); }
-  80% { transform: rotate(12deg); }
-}
-
-@keyframes sammie-step {
-  0%, 100% { transform: rotate(0deg); }
-  27% { transform: rotate(-11deg); }
-  70% { transform: rotate(11deg); }
-}
-
-[data-waving] .sammie-shoulder { animation: shoulder-wave 1400ms ease-in-out both; }
-[data-waving] .sammie-elbow { animation: elbow-wave 1400ms ease-in-out both; }
-[data-waving] .sammie-wrist { animation: wrist-wave 1400ms ease-in-out both; }
-[data-waving] .sammie-antenna { animation: antenna-recoil 720ms var(--ease-out) 90ms both; }
-[data-waving] .sammie-low-arm { animation: counterbalance 1400ms ease-in-out both; }
 [data-blinking] .sammie-eye { animation: sammie-blink 220ms ease-in-out both; }
-
-@keyframes shoulder-wave {
-  0%, 100% { transform: rotate(0deg); }
-  18%, 52% { transform: rotate(-15deg); }
-  34%, 68% { transform: rotate(6deg); }
-  84% { transform: rotate(-7deg); }
-}
-
-@keyframes elbow-wave {
-  0%, 100% { transform: rotate(0deg); }
-  20%, 54% { transform: rotate(-11deg); }
-  36%, 70% { transform: rotate(15deg); }
-  86% { transform: rotate(-6deg); }
-}
-
-@keyframes wrist-wave {
-  0%, 100% { transform: rotate(0deg); }
-  12%, 48%, 80% { transform: rotate(-17deg); }
-  29%, 64% { transform: rotate(18deg); }
-}
-
-@keyframes antenna-recoil {
-  0%, 100% { transform: rotate(0deg); }
-  34% { transform: rotate(12deg); }
-  67% { transform: rotate(-5deg); }
-}
-
-@keyframes counterbalance {
-  0%, 100% { transform: rotate(0deg); }
-  33%, 69% { transform: rotate(-5deg); }
-  52% { transform: rotate(3deg); }
-}
 
 @keyframes sammie-blink {
   0%, 100% { transform: scaleY(1); }
