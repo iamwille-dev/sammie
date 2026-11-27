@@ -27,31 +27,26 @@ export default async function Home() {
       </header>
 
       <main>
-        <section className="hero shell" aria-labelledby="home-title">
-          <div className="hero-copy">
-            <h1 id="home-title">
-              Hello,
-              <br />
-              <span>Earth.</span>
-            </h1>
-            <p>
-              Meet Sammie, a little field station for a real Next.js app and its Encore Go backend.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#station">
-                Send a signal <span className="arrow down" aria-hidden="true" />
-              </a>
-              <FieldLog />
+        <section className="hero" aria-labelledby="home-title">
+          <HeroArtwork />
+          <div className="shell hero-layout">
+            <div className="hero-copy">
+              <h1 id="home-title">
+                Hello,
+                <br />
+                <span>Earth.</span>
+              </h1>
+              <p>
+                Meet Sammie, a little field station for a real Next.js app and its Encore Go backend.
+              </p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#station">
+                  Send a signal <span className="arrow down" aria-hidden="true" />
+                </a>
+                <FieldLog />
+              </div>
             </div>
           </div>
-
-          <figure className="hero-figure">
-            <HeroArtwork />
-            <figcaption>
-              <span className="telemetry"><span aria-hidden="true" /> FIELD STATION / SAMMIE</span>
-              <span>DAY SHIFT</span>
-            </figcaption>
-          </figure>
         </section>
 
         <section className="station" id="station" aria-labelledby="station-title">
