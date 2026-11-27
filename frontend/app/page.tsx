@@ -28,14 +28,12 @@ export default async function Home() {
 
       <main>
         <section className="hero" aria-labelledby="home-title">
-          <HeroArtwork />
           <div className="shell hero-layout">
+            <div className="hero-scene">
+              <HeroArtwork />
+              <h1 className="hero-wordmark" id="home-title">sammie.</h1>
+            </div>
             <div className="hero-copy">
-              <h1 id="home-title">
-                Hello,
-                <br />
-                <span>Earth.</span>
-              </h1>
               <p>
                 Meet Sammie, a little field station for a real Next.js app and its Encore Go backend.
               </p>

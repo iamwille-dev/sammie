@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
+const walkLength = 2600;
 const waveLength = 1400;
 const blinkLength = 220;
 
@@ -19,6 +20,8 @@ export function HeroArtwork() {
     let nearCharacter = false;
     let frame = 0;
     let entrance = 0;
+    let walkEnd = 0;
+    let arrivalWave = 0;
     let waveEnd = 0;
     let nextBlink = 0;
     let blinkEnd = 0;
@@ -58,15 +61,26 @@ export function HeroArtwork() {
       scheduleBlink(520);
     }
 
+    function walkIn() {
+      if (!canMove() || !artwork) return;
+
+      artwork.dataset.walking = "true";
+      arrivalWave = window.setTimeout(wave, 1720);
+      walkEnd = window.setTimeout(() => delete artwork.dataset.walking, walkLength);
+    }
+
     function updateMotion() {
       if (!artwork) return;
 
       if (!canMove()) {
         clearTimeout(entrance);
+        clearTimeout(walkEnd);
+        clearTimeout(arrivalWave);
         clearTimeout(waveEnd);
         clearTimeout(nextBlink);
         clearTimeout(blinkEnd);
         clearTimeout(resetGaze);
+        delete artwork.dataset.walking;
         delete artwork.dataset.waving;
         delete artwork.dataset.blinking;
         nearCharacter = false;
@@ -77,7 +91,7 @@ export function HeroArtwork() {
       scheduleBlink();
       if (!introduced) {
         introduced = true;
-        entrance = window.setTimeout(wave, 450);
+        entrance = window.setTimeout(walkIn, 260);
       }
     }
 
@@ -153,31 +167,25 @@ export function HeroArtwork() {
   return (
     <div className="sammie-background" ref={stage} aria-hidden="true">
       <svg viewBox="0 0 620 620" className="sammie-drawing" focusable="false">
-        <path
-          d="M102 382C55 281 107 127 203 86c103-43 230-23 302 48 74 73 99 188 60 293-32 85-127 131-232 137-109 7-192-53-231-182Z"
-          fill="#e9daf2"
-        />
-        <path d="M118 354c-34-113 25-228 125-261M439 114c63 32 106 105 114 168" fill="none" stroke="#d2bade" strokeWidth="2" strokeLinecap="round" />
-        <path d="M65 233c67-22 198-39 336-22 111 14 192 44 184 67-9 25-136 36-257 24M64 239l11-18m-15 9 19 4" fill="none" stroke="#ba9bc9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M492 140c1-18 5-23 18-28-13-2-17-7-20-22-2 16-6 21-19 25 14 3 18 8 21 25M120 171l3-10 11-3-11-3-4-10-3 11-9 4 10 2Z" fill="#fff5d2" stroke="#a17cae" strokeWidth="2" strokeLinejoin="round" />
-        <path d="m539 192 2-7m-6 3 8 2m16 163 5-10m-9 2 12 5M91 400l5-7m-7 1 9 5" fill="none" stroke="#ad8ebc" strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M114 544c40-14 104-19 195-20 106-2 182 6 213 20 17 8-3 20-62 25-90 8-234 5-304-5-36-6-57-15-42-20Z" fill="#c2a4d2" opacity=".48" />
-        <path d="M128 561c-37-1-62 1-68 5m468-12c32-1 51 1 61 4M103 540l-13 2m439-24 16 1" fill="none" stroke="#a487b4" strokeWidth="2" strokeLinecap="round" opacity=".65" />
-
         <g stroke="#3b2a40" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
-          {/* The legs and boots anchor the chassis while it leans. */}
-          <path d="m220 368 55 4-10 62-27 53-35-12 17-58-12-33Z" fill="#c65640" />
-          <path d="m224 400 30 4-8 31-18 40-21-6 14-52Z" fill="#f39356" />
-          <path d="m348 373 52-7 17 48 3 63-36 9-14-50-27-43Z" fill="#bb5646" />
-          <path d="m382 397 24 4 10 30 1 45-21 5-11-58-12-19Z" fill="#f08b53" />
-          <circle cx="239" cy="427" r="13" fill="#eec18f" />
-          <circle cx="396" cy="424" r="13" fill="#eec18f" />
-          <path d="m235 426 8 3m150-7 6 5" fill="none" strokeWidth="2" />
-          <path d="M200 471c12-5 30 0 41 9l-2 25c-2 10-9 17-15 19-22 5-50 12-73 2-11-5-14-16-4-26 10-11 26-11 42-18Z" fill="#f8d5a1" />
-          <path d="M148 512c22 10 63 3 89-5l-2 18c-27 12-68 17-88 6-7-3-8-13 1-19Z" fill="#60424d" />
-          <path d="M385 479c12-10 27-11 37-2l8 18c12 0 29 8 35 19 4 10-4 16-16 19-17 4-45 2-63-4-7-2-11-9-9-16Z" fill="#f7d4a0" />
-          <path d="M379 516c25 10 59 11 87 2l-2 15c-27 10-67 7-85-3-3-3-3-10 0-14Z" fill="#60424d" />
-          <path d="m184 495 21 2m-32 5 22 3m206-12 17-2m-10 11 17-2m-248 28 1 7m18-9 1 6m204-6-1 7m20-5v7" fill="none" strokeWidth="2.2" />
+          <g className="sammie-step-left">
+            <path d="m220 368 55 4-10 62-27 53-35-12 17-58-12-33Z" fill="#c65640" />
+            <path d="m224 400 30 4-8 31-18 40-21-6 14-52Z" fill="#f39356" />
+            <circle cx="239" cy="427" r="13" fill="#eec18f" />
+            <path d="m235 426 8 3" fill="none" strokeWidth="2" />
+            <path d="M200 471c12-5 30 0 41 9l-2 25c-2 10-9 17-15 19-22 5-50 12-73 2-11-5-14-16-4-26 10-11 26-11 42-18Z" fill="#f8d5a1" />
+            <path d="M148 512c22 10 63 3 89-5l-2 18c-27 12-68 17-88 6-7-3-8-13 1-19Z" fill="#60424d" />
+            <path d="m184 495 21 2m-32 5 22 3m-24 27 1 7m18-9 1 6" fill="none" strokeWidth="2.2" />
+          </g>
+          <g className="sammie-step-right">
+            <path d="m348 373 52-7 17 48 3 63-36 9-14-50-27-43Z" fill="#bb5646" />
+            <path d="m382 397 24 4 10 30 1 45-21 5-11-58-12-19Z" fill="#f08b53" />
+            <circle cx="396" cy="424" r="13" fill="#eec18f" />
+            <path d="m393 422 6 5" fill="none" strokeWidth="2" />
+            <path d="M385 479c12-10 27-11 37-2l8 18c12 0 29 8 35 19 4 10-4 16-16 19-17 4-45 2-63-4-7-2-11-9-9-16Z" fill="#f7d4a0" />
+            <path d="M379 516c25 10 59 11 87 2l-2 15c-27 10-67 7-85-3-3-3-3-10 0-14Z" fill="#60424d" />
+            <path d="m401 493 17-2m-10 11 17-2m-20 35-1 7m20-5v7" fill="none" strokeWidth="2.2" />
+          </g>
 
           <g className="sammie-chassis">
             <g transform="translate(189 283)">
