@@ -1,0 +1,10 @@
+[Unit]
+Description=Check GitHub for Sammie updates
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=Deploy Sammie main branch on Coolify
+Wants=network-online.target
+After=network-online.target coolify-api-tunnel.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+EnvironmentFile=/etc/sammie/coolify.env
+StateDirectory=sammie-auto-deploy
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 /usr/local/lib/sammie/watch-main.py
+NoNewPrivileges=true
+TimeoutStartSec=50

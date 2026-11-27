@@ -23,3 +23,10 @@ The internal deployment worker runs `deploy/watch-main.py` every 30 seconds via
 `sammie-auto-deploy.timer`. It detects updates on GitHub and queues the Coolify
 application through the worker's private API connection. Coolify clones the
 source, builds the images, and starts the containers.
+
+To restore automatic deployments on the worker, install the two systemd units
+from `deploy/` in `/etc/systemd/system/` and install `deploy/watch-main.py` at
+`/usr/local/lib/sammie/watch-main.py`. Set `SAMMIE_COOLIFY_APP_UUID` to the Coolify
+application UUID in `/etc/sammie/coolify.env`. The worker needs the `coolify-api`
+client and its private connection. Run `sudo systemctl daemon-reload` and
+`sudo systemctl enable --now sammie-auto-deploy.timer`.
