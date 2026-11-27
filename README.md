@@ -18,3 +18,8 @@ on container port 3000. Cloudflare provides HTTPS at the edge. The Next.js
 server reaches Encore on the private Compose network.
 
 Verify the deployed services with `curl -fsS https://sammie.iamwille.xyz/api/health`.
+
+The internal deployment worker runs `deploy/watch-main.py` every 30 seconds via
+`sammie-auto-deploy.timer`. It detects updates on GitHub and queues the Coolify
+application through the worker's private API connection. Coolify clones the
+source, builds the images, and starts the containers.
