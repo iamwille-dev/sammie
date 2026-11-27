@@ -1,33 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type PointerEvent, type ReactNode } from "react";
-
-export function ArtworkMotion({ children }: { children: ReactNode }) {
-  function move(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const { currentTarget, clientX, clientY } = event;
-    const bounds = currentTarget.getBoundingClientRect();
-
-    currentTarget.style.setProperty("--pan-x", `${((clientX - bounds.left) / bounds.width - 0.5) * 20}px`);
-    currentTarget.style.setProperty("--pan-y", `${((clientY - bounds.top) / bounds.height - 0.5) * 16}px`);
-  }
-
-  return (
-    <div
-      className="artwork-motion"
-      onPointerMove={move}
-      onPointerLeave={({ currentTarget }) => {
-        currentTarget.style.removeProperty("--pan-x");
-        currentTarget.style.removeProperty("--pan-y");
-      }}
-    >
-      <div className="artwork-pan">{children}</div>
-      <span className="viewfinder" aria-hidden="true" />
-    </div>
-  );
-}
+import { useRef, useState } from "react";
 
 export function FieldLog() {
   const dialog = useRef<HTMLDialogElement>(null);

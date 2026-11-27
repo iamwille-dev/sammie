@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { checkApi } from "../lib/health";
-import { ArtworkMotion, FieldLog, FieldNotes, SignalConsole } from "./station-interactions";
+import { HeroArtwork } from "./hero-artwork";
+import { FieldLog, FieldNotes, SignalConsole } from "./station-interactions";
 
 export const dynamic = "force-dynamic";
 
@@ -45,16 +46,7 @@ export default async function Home() {
           </div>
 
           <figure className="hero-figure">
-            <ArtworkMotion>
-              <Image
-                src="/field-station/sammie-arrival.webp"
-                alt="An orange field-station robot waves from a lavender salt flat."
-                width={1536}
-                height={1024}
-                preload
-                unoptimized
-              />
-            </ArtworkMotion>
+            <HeroArtwork />
             <figcaption>
               <span className="telemetry"><span aria-hidden="true" /> FIELD STATION / SAMMIE</span>
               <span>DAY SHIFT</span>
