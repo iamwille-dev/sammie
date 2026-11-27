@@ -22,7 +22,7 @@ export default async function Home() {
           <a href="#field-notes">Field notes</a>
         </nav>
         <a className="source-link" href={repository}>
-          Source code <span className="arrow external" aria-hidden="true" />
+          Source code
         </a>
       </header>
 
@@ -30,8 +30,10 @@ export default async function Home() {
         <section className="hero" aria-labelledby="home-title">
           <div className="shell hero-layout">
             <div className="hero-scene">
-              <HeroArtwork />
-              <h1 className="hero-wordmark" id="home-title">sammie.</h1>
+              <div className="hero-character-layer">
+                <HeroArtwork />
+              </div>
+              <h1 className="hero-wordmark" id="home-title">sammie.<span className="hero-baseline" aria-hidden="true" /></h1>
             </div>
             <div className="hero-copy">
               <p>
@@ -39,7 +41,7 @@ export default async function Home() {
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#station">
-                  Send a signal <span className="arrow down" aria-hidden="true" />
+                  Send a signal
                 </a>
                 <FieldLog />
               </div>
@@ -85,8 +87,8 @@ export default async function Home() {
             sammie.
           </a>
           <div>
-            <a href="/api/health">API health <span className="arrow external" aria-hidden="true" /></a>
-            <a href={repository}>GitHub <span className="arrow external" aria-hidden="true" /></a>
+            <a href="/api/health">API health</a>
+            <a href={repository}>GitHub</a>
           </div>
         </div>
       </footer>

@@ -17,7 +17,7 @@ export function FieldLog() {
   return (
     <>
       <button ref={opener} className="button button-text" type="button" onClick={open}>
-        <span className="play-icon" aria-hidden="true" /> Watch field log
+        Watch field log
       </button>
       <dialog
         ref={dialog}
@@ -105,7 +105,6 @@ export function SignalConsole({ available }: { available: boolean }) {
       </div>
       <button className="button signal-button" type="button" onClick={send} disabled={signal.state === "sending"}>
         {signal.state === "sending" ? "Sending…" : "Ping API"}
-        <span className="arrow external" aria-hidden="true" />
       </button>
     </div>
   );
@@ -189,12 +188,12 @@ export function FieldNotes() {
       </div>
       <div className="notes-footer">
         <p aria-live="polite" aria-atomic="true">Note {active + 1} of {notes.length}</p>
-        <div className="notes-arrows">
-          <button className="round-button" type="button" aria-label="Previous field note" onClick={() => goTo(active - 1)}>
-            <span className="arrow left" aria-hidden="true" />
+        <div className="notes-controls">
+          <button className="note-navigation" type="button" aria-label="Previous field note" onClick={() => goTo(active - 1)}>
+            Previous
           </button>
-          <button className="round-button" type="button" aria-label="Next field note" onClick={() => goTo(active + 1)}>
-            <span className="arrow" aria-hidden="true" />
+          <button className="note-navigation" type="button" aria-label="Next field note" onClick={() => goTo(active + 1)}>
+            Next
           </button>
         </div>
       </div>

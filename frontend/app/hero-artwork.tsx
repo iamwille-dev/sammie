@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { climbEnd, duckEnd, measureChoreography, peekEnd, walkEnd } from "../lib/hero-choreography";
 
-const walkLength = 2600;
 const waveLength = 1400;
 const blinkLength = 220;
 
@@ -11,17 +11,22 @@ export function HeroArtwork() {
 
   useEffect(() => {
     const artwork = stage.current;
+    const layer = artwork?.parentElement;
     const hero = artwork?.closest<HTMLElement>(".hero");
-    if (!artwork || !hero) return;
+    const scene = artwork?.closest<HTMLElement>(".hero-scene");
+    const title = scene?.querySelector<HTMLElement>(".hero-wordmark");
+    if (!artwork || !layer || !hero || !scene || !title) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let mounted = true;
+    let fontReady = false;
     let onScreen = false;
     let introduced = false;
     let nearCharacter = false;
     let frame = 0;
     let entrance = 0;
-    let walkEnd = 0;
-    let arrivalWave = 0;
+    let choreography: Animation | null = null;
+    let phaseTimers: number[] = [];
     let waveEnd = 0;
     let nextBlink = 0;
     let blinkEnd = 0;
@@ -54,19 +59,57 @@ export function HeroArtwork() {
     }
 
     function wave() {
-      if (!canMove() || !artwork || artwork.dataset.waving) return;
+      if (!canMove() || !artwork || choreography || artwork.dataset.waving) return;
 
       artwork.dataset.waving = "true";
       waveEnd = window.setTimeout(() => delete artwork.dataset.waving, waveLength);
       scheduleBlink(520);
     }
 
-    function walkIn() {
-      if (!canMove() || !artwork) return;
+    function stopChoreography() {
+      choreography?.cancel();
+      choreography = null;
+      phaseTimers.forEach((timer) => window.clearTimeout(timer));
+      phaseTimers = [];
+      if (artwork) delete artwork.dataset.phase;
+    }
 
-      artwork.dataset.walking = "true";
-      arrivalWave = window.setTimeout(wave, 1720);
-      walkEnd = window.setTimeout(() => delete artwork.dataset.walking, walkLength);
+    function placeCharacter() {
+      if (!artwork || !title || !fontReady) return;
+
+      const path = measureChoreography(artwork, title);
+      if (path) {
+        layer?.style.setProperty("--letter-ledge", `${path.ledge}px`);
+        const firstPose = path.frames[0].transform;
+        artwork.style.transform = canMove() && !introduced && typeof firstPose === "string" ? firstPose : path.rest;
+      }
+    }
+
+    function climb() {
+      if (!canMove() || !artwork || !title) return;
+
+      const path = measureChoreography(artwork, title);
+      if (!path) return;
+
+      introduced = true;
+      layer?.style.setProperty("--letter-ledge", `${path.ledge}px`);
+      artwork.style.transform = path.rest;
+      artwork.dataset.phase = "climb";
+
+      const motion = artwork.animate(path.frames, { duration: peekEnd });
+      choreography = motion;
+      phaseTimers = [
+        window.setTimeout(() => { artwork.dataset.phase = "walk"; }, climbEnd),
+        window.setTimeout(() => { artwork.dataset.phase = "duck"; }, walkEnd),
+        window.setTimeout(() => { artwork.dataset.phase = "peek"; }, duckEnd),
+      ];
+
+      void motion.finished.then(() => {
+        if (choreography !== motion) return;
+
+        stopChoreography();
+        wave();
+      }, () => {});
     }
 
     function updateMotion() {
@@ -74,24 +117,24 @@ export function HeroArtwork() {
 
       if (!canMove()) {
         clearTimeout(entrance);
-        clearTimeout(walkEnd);
-        clearTimeout(arrivalWave);
+        stopChoreography();
         clearTimeout(waveEnd);
         clearTimeout(nextBlink);
         clearTimeout(blinkEnd);
         clearTimeout(resetGaze);
-        delete artwork.dataset.walking;
         delete artwork.dataset.waving;
         delete artwork.dataset.blinking;
         nearCharacter = false;
         neutral();
+        placeCharacter();
         return;
       }
 
       scheduleBlink();
-      if (!introduced) {
-        introduced = true;
-        entrance = window.setTimeout(walkIn, 260);
+      if (!introduced && fontReady) {
+        clearTimeout(entrance);
+        placeCharacter();
+        entrance = window.setTimeout(climb, 240);
       }
     }
 
@@ -144,8 +187,21 @@ export function HeroArtwork() {
       onScreen = entry.isIntersecting;
       updateMotion();
     });
+    const resize = new ResizeObserver(() => {
+      if (choreography) stopChoreography();
+      placeCharacter();
+    });
 
-    observer.observe(artwork);
+    observer.observe(scene);
+    resize.observe(scene);
+    resize.observe(title);
+    void document.fonts.ready.then(() => {
+      if (!mounted) return;
+
+      fontReady = true;
+      placeCharacter();
+      updateMotion();
+    });
     hero.addEventListener("pointermove", follow, { passive: true });
     hero.addEventListener("pointerleave", leave);
     hero.addEventListener("pointerdown", tap, { passive: true });
@@ -153,7 +209,9 @@ export function HeroArtwork() {
     reduced.addEventListener("change", updateMotion);
 
     return () => {
+      mounted = false;
       observer.disconnect();
+      resize.disconnect();
       onScreen = false;
       updateMotion();
       hero.removeEventListener("pointermove", follow);

@@ -109,12 +109,19 @@ img { display: block; max-width: 100%; }
 
 .hero-copy { position: relative; z-index: 1; max-width: 38rem; margin-top: clamp(1.4rem, 3.6vw, 3.5rem); }
 
+.hero-character-layer {
+  position: absolute;
+  inset: -2.1rem 0 0;
+  overflow: clip;
+  clip-path: inset(0 0 calc(100% - var(--letter-ledge, 100%)));
+  pointer-events: none;
+}
+
 .sammie-background {
-  --walk-distance: clamp(5rem, 17vw, 15rem);
   position: absolute;
   right: 0;
   bottom: 7%;
-  width: clamp(20rem, 39vw, 33rem);
+  width: clamp(14rem, 27vw, 25rem);
   pointer-events: none;
 }
 
@@ -133,6 +140,8 @@ img { display: block; max-width: 100%; }
     7px 7px #993d37, 8px 8px #8e3836, 9px 9px #823336,
     10px 10px #732d36, 11px 11px #612937;
 }
+
+.hero-baseline { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 
 .sammie-drawing { display: block; width: 100%; height: auto; overflow: visible; }
 
@@ -155,16 +164,38 @@ img { display: block; max-width: 100%; }
 .sammie-step-left { transform-origin: 237px 379px; }
 .sammie-step-right { transform-origin: 378px 379px; }
 
-.sammie-background[data-walking] { animation: sammie-walk 2600ms ease-in-out both; }
-[data-walking] .sammie-step-left { animation: sammie-step 660ms ease-in-out 4 both; }
-[data-walking] .sammie-step-right { animation: sammie-step 660ms ease-in-out 4 reverse both; }
+[data-phase="climb"] .sammie-shoulder { animation: climb-reach 1020ms ease-in-out both; }
+[data-phase="climb"] .sammie-elbow { animation: climb-elbow 1020ms ease-in-out both; }
+[data-phase="climb"] .sammie-low-arm { animation: climb-support 1020ms ease-in-out both; }
+[data-phase="climb"] .sammie-step-left { animation: climb-knee 1020ms ease-in-out both; }
+[data-phase="climb"] .sammie-step-right { animation: climb-knee 920ms ease-in-out 90ms both; }
+[data-phase="walk"] .sammie-step-left { animation: sammie-step 410ms ease-in-out 4 both; }
+[data-phase="walk"] .sammie-step-right { animation: sammie-step 410ms ease-in-out 4 reverse both; }
+[data-phase="walk"] .sammie-low-arm { animation: counterbalance 410ms ease-in-out 4 both; }
+[data-phase="duck"] .sammie-antenna { animation: antenna-recoil 470ms var(--ease-out) both; }
 
-@keyframes sammie-walk {
-  0% { translate: 0 14px; }
-  27% { translate: calc(var(--walk-distance) * -0.52) -5px; }
-  52% { translate: calc(var(--walk-distance) * -1) 3px; }
-  67% { translate: calc(var(--walk-distance) * -1) -24px; }
-  100% { translate: 0 0; }
+@keyframes climb-reach {
+  0%, 100% { transform: rotate(0deg); }
+  26% { transform: rotate(-24deg); }
+  64% { transform: rotate(24deg); }
+}
+
+@keyframes climb-elbow {
+  0%, 100% { transform: rotate(0deg); }
+  28%, 52% { transform: rotate(-21deg); }
+  75% { transform: rotate(15deg); }
+}
+
+@keyframes climb-support {
+  0%, 100% { transform: rotate(0deg); }
+  31%, 58% { transform: rotate(38deg); }
+  76% { transform: rotate(16deg); }
+}
+
+@keyframes climb-knee {
+  0%, 100% { transform: rotate(0deg); }
+  56% { transform: rotate(-23deg); }
+  80% { transform: rotate(12deg); }
 }
 
 @keyframes sammie-step {
@@ -256,42 +287,6 @@ img { display: block; max-width: 100%; }
 .button-text { color: var(--ink); background: transparent; }
 .button-text:hover { background: #ede0d3; }
 
-.arrow {
-  --rotation: 0deg;
-  position: relative;
-  flex: 0 0 auto;
-  width: 0.9rem;
-  height: 0.9rem;
-  display: inline-block;
-  transform: rotate(var(--rotation));
-  transition: translate 180ms var(--ease-out);
-}
-
-.arrow::before, .arrow::after { content: ""; position: absolute; }
-.arrow::before { top: calc(50% - 1px); left: 1px; right: 2px; height: 1.5px; background: currentColor; }
-.arrow::after { right: 2px; top: 3px; width: 8px; height: 8px; border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg); }
-.arrow.down { --rotation: 90deg; }
-.arrow.left { --rotation: 180deg; }
-.arrow.external { --rotation: -45deg; }
-.button:hover .arrow.down { translate: 0 2px; }
-.button:hover .arrow.external, a:hover .arrow.external { translate: 2px -2px; }
-
-.play-icon {
-  display: grid;
-  place-items: center;
-  width: 1.45rem;
-  height: 1.45rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-
-.play-icon::before {
-  content: "";
-  margin-left: 2px;
-  border-block: 3.5px solid transparent;
-  border-left: 5px solid currentColor;
-}
-
 .night-figure figcaption {
   margin-top: 0.8rem;
   font: 630 0.7rem/1.25 var(--font-display);
@@ -382,7 +377,19 @@ img { display: block; max-width: 100%; }
 
 .notes-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem clamp(1rem, 4vw, 3rem); border-top: 1px solid #dfbca7; }
 .notes-footer p { color: #503e49; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-.notes-arrows { display: flex; gap: 0.5rem; }
+.notes-controls { display: flex; gap: 0.5rem; }
+.note-navigation {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #af8c80;
+  border-radius: 999px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.note-navigation:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 .round-button {
   display: grid;
@@ -440,7 +447,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 62rem) {
   .shell { width: min(100% - 3.5rem, 84rem); }
   .hero-scene { min-height: clamp(21rem, 44vw, 29rem); }
-  .sammie-background { width: clamp(18rem, 46vw, 27rem); }
+  .sammie-background { width: clamp(13rem, 31vw, 21rem); }
   .station-grid { gap: 2.5rem; }
 }
 
@@ -454,7 +461,7 @@ img { display: block; max-width: 100%; }
   .hero-layout { padding-block: 1.4rem 3.6rem; }
   .hero-scene { min-height: clamp(12.5rem, 62vw, 23rem); }
   .hero-copy { max-width: 100%; margin-top: 1.8rem; }
-  .sammie-background { --walk-distance: clamp(3rem, 17vw, 7rem); bottom: 4%; width: min(74%, 23rem); }
+  .sammie-background { bottom: 4%; width: min(61%, 16rem); }
   .hero-wordmark {
     font-size: clamp(4.25rem, 20.6vw, 10rem);
     text-shadow: 1px 1px #c65c3f, 2px 2px #be563d, 3px 3px #ad4a39,
